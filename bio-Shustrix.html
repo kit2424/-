@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Shustrix | Связь</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', 'Inter', system-ui, sans-serif;
+            color: #e0e0e0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow-x: hidden;
+            background: #050508;
+        }
+
+        /* МРАЧНЫЙ АНИМИРОВАННЫЙ ФОН */
+        .dark-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background: radial-gradient(ellipse at 30% 40%, #0a0a14, #030305);
+        }
+
+        /* Туман/дымка для мрачности */
+        .fog {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                45deg,
+                rgba(0, 0, 0, 0.4) 0px,
+                rgba(0, 0, 0, 0.4) 2px,
+                transparent 2px,
+                transparent 8px
+            );
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Парящие тёмные сферы */
+        .dark-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .dark-shape {
+            position: absolute;
+            background: radial-gradient(circle, rgba(40, 20, 50, 0.4), rgba(10, 5, 15, 0.2));
+            border-radius: 50%;
+            filter: blur(70px);
+            animation: darkFloat 25s infinite ease-in-out;
+        }
+
+        .ds1 {
+            width: 500px;
+            height: 500px;
+            top: -150px;
+            left: -150px;
+            animation-duration: 28s;
+        }
+        .ds2 {
+            width: 600px;
+            height: 600px;
+            bottom: -200px;
+            right: -200px;
+            animation-duration: 32s;
+            animation-delay: -5s;
+        }
+        .ds3 {
+            width: 400px;
+            height: 400px;
+            top: 40%;
+            left: 20%;
+            animation-duration: 24s;
+            animation-delay: -10s;
+        }
+        .ds4 {
+            width: 350px;
+            height: 350px;
+            bottom: 20%;
+            right: 15%;
+            animation-duration: 30s;
+            animation-delay: -3s;
+        }
+
+        @keyframes darkFloat {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+                opacity: 0.4;
+            }
+            50% {
+                transform: translate(40px, -30px) scale(1.2);
+                opacity: 0.6;
+            }
+        }
+
+        /* Основной контейнер */
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            width: 90%;
+            margin: 2rem auto;
+            background: rgba(8, 8, 16, 0.55);
+            backdrop-filter: blur(18px);
+            border-radius: 2rem;
+            padding: 2.5rem 2rem;
+            border: 1px solid rgba(80, 70, 100, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,0.03);
+        }
+
+        /* Аватар */
+        .avatar {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .avatar-circle {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #2a2a3a, #1a1a2a);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            font-size: 3.2rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s;
+            border: 1px solid rgba(150, 130, 180, 0.3);
+        }
+        
+        .avatar-circle:hover {
+            transform: scale(1.05);
+        }
+
+        /* Имя */
+        .username {
+            font-size: 2.2rem;
+            font-weight: 700;
+            text-align: center;
+            background: linear-gradient(135deg, #c0c0e0, #a0a0c0);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+            text-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        /* Секция ссылок */
+        .section-title {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #7a7a9a;
+            margin: 1.5rem 0 1rem 0;
+            text-align: center;
+        }
+
+        .links-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        /* РАЗМЫТЫЕ КНОПКИ (glassmorphism) */
+        .link-card {
+            background: rgba(20, 22, 35, 0.45);
+            backdrop-filter: blur(12px);
+            border-radius: 1.2rem;
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid rgba(120, 110, 140, 0.2);
+            transition: all 0.25s ease;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .link-card:hover {
+            background: rgba(35, 38, 55, 0.6);
+            backdrop-filter: blur(16px);
+            border-color: rgba(160, 140, 180, 0.4);
+            transform: translateX(8px) scale(1.01);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .link-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .link-icon {
+            width: 44px;
+            height: 44px;
+            background: rgba(30, 32, 48, 0.6);
+            backdrop-filter: blur(8px);
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .link-info h3 {
+            font-size: 1rem;
+            font-weight: 500;
+            margin-bottom: 0.2rem;
+            color: #e0e0e0;
+        }
+
+        .link-info .link-handle {
+            font-size: 0.75rem;
+            color: #9a9abb;
+            font-family: monospace;
+        }
+
+        .link-arrow {
+            color: #aa99cc;
+            font-size: 1.3rem;
+            transition: 0.2s;
+        }
+
+        .link-card:hover .link-arrow {
+            transform: translateX(5px);
+            color: #ccaaee;
+        }
+
+        /* Специальный стиль для Telegram канала */
+        .channel-card {
+            background: rgba(25, 27, 42, 0.5);
+            border: 1px solid rgba(180, 140, 100, 0.2);
+        }
+
+        /* Футер */
+        .footer {
+            margin-top: 2rem;
+            text-align: center;
+            font-size: 0.7rem;
+            color: #5a5a7a;
+            border-top: 1px solid rgba(100, 90, 120, 0.2);
+            padding-top: 1.2rem;
+        }
+
+        @media (max-width: 550px) {
+            .container {
+                padding: 1.5rem;
+            }
+            .username {
+                font-size: 1.8rem;
+            }
+            .link-card {
+                padding: 0.8rem 1.2rem;
+            }
+            .link-icon {
+                width: 38px;
+                height: 38px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- МРАЧНЫЙ ФОН -->
+<div class="dark-bg"></div>
+<div class="fog"></div>
+<div class="dark-shapes">
+    <div class="dark-shape ds1"></div>
+    <div class="dark-shape ds2"></div>
+    <div class="dark-shape ds3"></div>
+    <div class="dark-shape ds4"></div>
+</div>
+
+<div class="container">
+    <div class="avatar">
+        <div class="avatar-circle">
+            🎮
+        </div>
+    </div>
+    
+    <div class="username">Shustrix</div>
+    
+    <div class="section-title">✦ ПЛАТФОРМЫ ✦</div>
+    <div class="links-grid">
+        <a href="https://www.tiktok.com/@bedrockresoursepack" target="_blank" class="link-card">
+            <div class="link-left">
+                <div class="link-icon">🎵</div>
+                <div class="link-info">
+                    <h3>TikTok</h3>
+                    <div class="link-handle">@bedrockresoursepack</div>
+                </div>
+            </div>
+            <div class="link-arrow">→</div>
+        </a>
+        
+        <a href="https://www.youtube.com/@Shustr1x" target="_blank" class="link-card">
+            <div class="link-left">
+                <div class="link-icon">▶️</div>
+                <div class="link-info">
+                    <h3>YouTube</h3>
+                    <div class="link-handle">@Shustr1x</div>
+                </div>
+            </div>
+            <div class="link-arrow">→</div>
+        </a>
+        
+        <a href="https://steamcommunity.com/profiles/76561199878025973/" target="_blank" class="link-card">
+            <div class="link-left">
+                <div class="link-icon">🎮</div>
+                <div class="link-info">
+                    <h3>Steam</h3>
+                    <div class="link-handle">Shustrix</div>
+                </div>
+            </div>
+            <div class="link-arrow">→</div>
+        </a>
+    </div>
+    
+    <div class="section-title">✦ СВЯЗЬ СО МНОЙ ✦</div>
+    <div class="links-grid">
+        <a href="https://t.me/kit24243891" target="_blank" class="link-card">
+            <div class="link-left">
+                <div class="link-icon">📱</div>
+                <div class="link-info">
+                    <h3>Telegram</h3>
+                    <div class="link-handle">@kit24243891</div>
+                </div>
+            </div>
+            <div class="link-arrow">→</div>
+        </a>
+        
+        <a href="https://discord.com/users/kit24243891" target="_blank" class="link-card">
+            <div class="link-left">
+                <div class="link-icon">🎧</div>
+                <div class="link-info">
+                    <h3>Discord</h3>
+                    <div class="link-handle">kit24243891</div>
+                </div>
+            </div>
+            <div class="link-arrow">→</div>
+        </a>
+        
+        <a href="https://t.me/minecraftpackk" target="_blank" class="link-card channel-card">
+            <div class="link-left">
+                <div class="link-icon">📢</div>
+                <div class="link-info">
+                    <h3>Telegram Канал</h3>
+                    <div class="link-handle">×kit2424× Bedrock RP</div>
+                </div>
+            </div>
+            <div class="link-arrow">→</div>
+        </a>
+    </div>
+    
+    <div class="footer">
+        ✦ всегда на связи ✦
+    </div>
+</div>
+
+</body>
+</html>
